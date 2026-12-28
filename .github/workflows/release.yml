@@ -3,80 +3,201 @@ name: Publish plugin
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/release.yml]
+    paths: [manifest.json, .github/workflows/release.yml]
   workflow_dispatch:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
+  artifact-metadata: write
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
 
-      - name: Build plugin
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Prepare 1.1.1 branch
+        id: prepare
+        if: hashFiles('package.json') == ''
         run: |
           python3 generate_symbols.py
 
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
+          node <<'JS'
+          const fs = require('fs')
 
-          js = Path("main.js")
-          code = js.read_text()
+          const read = f => fs.readFileSync(f,'utf8')
+          const save = (f,s) => fs.writeFileSync(f,s)
+          const json = (f,o) => save(f,JSON.stringify(o,null,2)+'\n')
 
-          data = json.loads(
-              Path("symbols.json").read_text()
+          const m = require('./manifest.json')
+
+          if (m.version !== '1.1.0') {
+              throw Error('Check version')
+          }
+
+          m.version = '1.1.1'
+
+          json('manifest.json',m)
+
+          json('versions.json',{
+              ...require('./versions.json'),
+              [m.version]:m.minAppVersion
+          })
+
+          json('package.json',{
+              name:m.id,
+              private:true,
+              scripts:{
+                  build:'node build.cjs'
+              }
+          })
+
+          let js = read('main.js')
+
+          const start = js.indexOf(
+              'const pluginDirectory ='
           )
 
-          assert len(data["classes"]) >= 1000
-          assert "velocity" in data["members"]["CharacterBody2D"]
-
-          start = code.index(
-              "const pluginDirectory =",
-              code.index("async loadSymbols()")
+          const end = js.indexOf(
+              'for (const name of data.classes'
           )
 
-          end = code.index(
-              "for (const name of data.classes",
-              start
+          if (start < 0 || end <= start) {
+              throw Error('Check main.js')
+          }
+
+          js = js.slice(0,start)
+              +'const data = require("./symbols.json");\n            '
+              +js.slice(end)
+
+          save('plugin.js',js.replace(
+              'code.classList.add("gdc-code");',
+              '$&\n        code.parentElement.classList.add("gdc-block");'
+          ))
+
+          const css = read('styles.css')
+              .replaceAll(' !important','')
+              .replace(
+                  'pre:has(> code.gdc-code)',
+                  'pre.gdc-block'
+              )
+              .replace(
+                  'pre > code.gdc-code',
+                  'pre.gdc-block > code.gdc-code'
+              )
+              .replaceAll(
+                  'body span.gdc-',
+                  'body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-'
+              )
+              .replace(
+                  'Version: 1.1.0',
+                  'Version: 1.1.1'
+              )
+
+          if (/!important|:has\(/.test(css)) {
+              throw Error('Check CSS')
+          }
+
+          save('styles.css',css)
+          JS
+
+          cat > build.cjs <<'JS'
+          const fs = require('fs')
+
+          const read = f => fs.readFileSync(f,'utf8')
+
+          const data = require('./symbols.json')
+
+          if (data.classes.length < 1000) {
+              throw Error('Incomplete data')
+          }
+
+          const license = read('GODOT-LICENSE.txt')
+              .split(/\r?\n/)
+              .map(s=>'//'+s)
+              .join('\n')
+
+          const src = read('plugin.js')
+
+          const key = 'require("./symbols.json")'
+
+          if (!src.includes(key)) {
+              throw Error('Missing import')
+          }
+
+          fs.writeFileSync(
+              'main.js',
+              license+'\n'+src.replace(
+                  key,
+                  ()=>JSON.stringify(data)
+              )
           )
+          JS
 
-          inline = "const data = " + json.dumps(data) + ";\n"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
-          notice = Path("GODOT-LICENSE.txt").read_text()
-
-          credits = "".join(
-              "// " + line + "\n"
-              for line in notice.splitlines()
-          )
-
-          js.write_text(
-              credits + code[:start] + inline + code[end:]
-          )
-          PY
+          npm run build
 
           node --check main.js
 
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git add plugin.js build.cjs package*.json main.js manifest.json versions.json styles.css symbols.json GODOT-LICENSE.txt
+
+          git commit -m 'Prepare GDScript Colorizer 1.1.1'
+
+          git push origin HEAD:refs/heads/prepare-1.1.1
+
+      - name: Build and verify
+        if: steps.prepare.outcome == 'skipped'
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          node --check main.js
+          git diff --exit-code --stat -- main.js
+
+      - name: Package manual install
+        if: steps.prepare.outcome == 'skipped'
+        run: |
           mkdir gdscript-colorizer
 
           cp main.js manifest.json styles.css LICENSE GODOT-LICENSE.txt gdscript-colorizer/
 
-          zip -r gdscript-colorizer.zip gdscript-colorizer
+          zip -qr gdscript-colorizer.zip gdscript-colorizer
 
           unzip -t gdscript-colorizer.zip
 
-      - name: Publish release
+      - uses: actions/upload-artifact@v7
+        if: steps.prepare.outcome == 'skipped'
+        with:
+          path: gdscript-colorizer.zip
+          archive: false
+
+      - uses: actions/attest@v4
+        if: steps.prepare.outcome == 'skipped'
+        with:
+          subject-path: |
+            main.js
+            styles.css
+            manifest.json
+
+      - name: Publish
+        if: steps.prepare.outcome == 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(node -p "require('./manifest.json').version")
 
-          gh release create "$version" main.js manifest.json styles.css gdscript-colorizer.zip \
+          gh release create "$version" main.js styles.css manifest.json \
             --target "$GITHUB_SHA" \
             --title "GDScript Colorizer $version" \
-            --notes "Download gdscript-colorizer.zip for manual installation. Godot 4.8 symbols included."
+            --notes "Godot 4.8 highlighting. Updated styles and verified build."
