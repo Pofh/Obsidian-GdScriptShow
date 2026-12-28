@@ -1,0 +1,7 @@
+{
+  "name": "gdscript-colorizer",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  }
+}

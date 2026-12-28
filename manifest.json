@@ -1,7 +1,7 @@
 {
   "id": "gdscript-colorizer",
   "name": "GDScript Colorizer",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minAppVersion": "1.8.0",
   "description": "Highlight GDScript code blocks with Godot 4.8 editor colors in editing and reading views.",
   "author": "Biobo",
