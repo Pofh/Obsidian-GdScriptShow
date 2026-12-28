@@ -2,7 +2,7 @@
 
 Godot 4.8 inspired syntax highlighting for Obsidian.
 
-Developed by Biobo.
+Developed by Pofh.
 
 ## Features
 
