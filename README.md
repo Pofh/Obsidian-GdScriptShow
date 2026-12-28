@@ -1,0 +1,2 @@
+# Obsidian-GdScriptShow
+用来显示Obsidian里的GDScript代码块颜色
