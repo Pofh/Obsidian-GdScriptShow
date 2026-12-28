@@ -1,0 +1,82 @@
+name: Publish plugin
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build plugin
+        run: |
+          python3 generate_symbols.py
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          js = Path("main.js")
+          code = js.read_text()
+
+          data = json.loads(
+              Path("symbols.json").read_text()
+          )
+
+          assert len(data["classes"]) >= 1000
+          assert "velocity" in data["members"]["CharacterBody2D"]
+
+          start = code.index(
+              "const pluginDirectory =",
+              code.index("async loadSymbols()")
+          )
+
+          end = code.index(
+              "for (const name of data.classes",
+              start
+          )
+
+          inline = "const data = " + json.dumps(data) + ";\n"
+
+          notice = Path("GODOT-LICENSE.txt").read_text()
+
+          credits = "".join(
+              "// " + line + "\n"
+              for line in notice.splitlines()
+          )
+
+          js.write_text(
+              credits + code[:start] + inline + code[end:]
+          )
+          PY
+
+          node --check main.js
+
+          mkdir gdscript-colorizer
+
+          cp main.js manifest.json styles.css LICENSE GODOT-LICENSE.txt gdscript-colorizer/
+
+          zip -r gdscript-colorizer.zip gdscript-colorizer
+
+          unzip -t gdscript-colorizer.zip
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+
+          gh release create "$version" main.js manifest.json styles.css gdscript-colorizer.zip \
+            --target "$GITHUB_SHA" \
+            --title "GDScript Colorizer $version" \
+            --notes "Download gdscript-colorizer.zip for manual installation. Godot 4.8 symbols included."
