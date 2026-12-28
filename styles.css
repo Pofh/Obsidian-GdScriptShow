@@ -2,7 +2,7 @@
  * GDScript Colorizer
  * Author: Biobo
  * Godot 4.8 Default Theme
- * Version: 1.1.0
+ * Version: 1.1.1
  */
 
 /* =====================================
@@ -113,22 +113,22 @@ body .markdown-source-view.mod-cm6
 .cm-line.gdc-line {
 
     background-color:
-        var(--gdc-background) !important;
+        var(--gdc-background);
 }
 
-body pre:has(> code.gdc-code) {
+body pre.gdc-block {
 
     background-color:
-        var(--gdc-background) !important;
+        var(--gdc-background);
 }
 
-body pre > code.gdc-code {
+body pre.gdc-block > code.gdc-code {
 
     background-color:
-        var(--gdc-background) !important;
+        var(--gdc-background);
 
     color:
-        var(--gdc-text) !important;
+        var(--gdc-text);
 }
 
 
@@ -136,10 +136,10 @@ body pre > code.gdc-code {
    普通文本
    ===================================== */
 
-body span.gdc-text {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-text {
 
     color:
-        var(--gdc-text) !important;
+        var(--gdc-text);
 }
 
 
@@ -148,10 +148,10 @@ body span.gdc-text {
    extends var func const
    ===================================== */
 
-body span.gdc-kw {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-kw {
 
     color:
-        var(--gdc-keyword) !important;
+        var(--gdc-keyword);
 }
 
 
@@ -160,10 +160,10 @@ body span.gdc-kw {
    if else return match
    ===================================== */
 
-body span.gdc-flow {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-flow {
 
     color:
-        var(--gdc-control-flow) !important;
+        var(--gdc-control-flow);
 }
 
 
@@ -172,10 +172,10 @@ body span.gdc-flow {
    int float Vector2
    ===================================== */
 
-body span.gdc-base {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-base {
 
     color:
-        var(--gdc-base-type) !important;
+        var(--gdc-base-type);
 }
 
 
@@ -184,10 +184,10 @@ body span.gdc-base {
    Node2D CharacterBody2D
    ===================================== */
 
-body span.gdc-engine {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-engine {
 
     color:
-        var(--gdc-engine-type) !important;
+        var(--gdc-engine-type);
 }
 
 
@@ -195,10 +195,10 @@ body span.gdc-engine {
    用户自定义类型
    ===================================== */
 
-body span.gdc-user {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-user {
 
     color:
-        var(--gdc-user-type) !important;
+        var(--gdc-user-type);
 }
 
 
@@ -206,10 +206,10 @@ body span.gdc-user {
    普通注释
    ===================================== */
 
-body span.gdc-comment {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-comment {
 
     color:
-        var(--gdc-comment) !important;
+        var(--gdc-comment);
 
     font-style: normal;
 }
@@ -219,10 +219,10 @@ body span.gdc-comment {
    文档注释
    ===================================== */
 
-body span.gdc-doc {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-doc {
 
     color:
-        var(--gdc-doc-comment) !important;
+        var(--gdc-doc-comment);
 
     font-style: normal;
 }
@@ -232,10 +232,10 @@ body span.gdc-doc {
    字符串
    ===================================== */
 
-body span.gdc-str {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-str {
 
     color:
-        var(--gdc-string) !important;
+        var(--gdc-string);
 }
 
 
@@ -244,10 +244,10 @@ body span.gdc-str {
    %d %s {name}
    ===================================== */
 
-body span.gdc-placeholder {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-placeholder {
 
     color:
-        var(--gdc-string-placeholder) !important;
+        var(--gdc-string-placeholder);
 }
 
 
@@ -255,10 +255,10 @@ body span.gdc-placeholder {
    数字
    ===================================== */
 
-body span.gdc-num {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-num {
 
     color:
-        var(--gdc-number) !important;
+        var(--gdc-number);
 }
 
 
@@ -266,10 +266,10 @@ body span.gdc-num {
    运算符
    ===================================== */
 
-body span.gdc-op {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-op {
 
     color:
-        var(--gdc-symbol) !important;
+        var(--gdc-symbol);
 }
 
 
@@ -277,10 +277,10 @@ body span.gdc-op {
    函数调用
    ===================================== */
 
-body span.gdc-fn {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-fn {
 
     color:
-        var(--gdc-function) !important;
+        var(--gdc-function);
 }
 
 
@@ -288,10 +288,10 @@ body span.gdc-fn {
    函数定义
    ===================================== */
 
-body span.gdc-def {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-def {
 
     color:
-        var(--gdc-function-definition) !important;
+        var(--gdc-function-definition);
 }
 
 
@@ -300,10 +300,10 @@ body span.gdc-def {
    print() lerp()
    ===================================== */
 
-body span.gdc-global {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-global {
 
     color:
-        var(--gdc-global-function) !important;
+        var(--gdc-global-function);
 }
 
 
@@ -311,10 +311,10 @@ body span.gdc-global {
    成员变量
    ===================================== */
 
-body span.gdc-member {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-member {
 
     color:
-        var(--gdc-member) !important;
+        var(--gdc-member);
 }
 
 
@@ -322,10 +322,10 @@ body span.gdc-member {
    节点路径
    ===================================== */
 
-body span.gdc-path {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-path {
 
     color:
-        var(--gdc-node-path) !important;
+        var(--gdc-node-path);
 }
 
 
@@ -334,10 +334,10 @@ body span.gdc-path {
    $Sprite2D %Player
    ===================================== */
 
-body span.gdc-node {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-node {
 
     color:
-        var(--gdc-node-reference) !important;
+        var(--gdc-node-reference);
 }
 
 
@@ -346,10 +346,10 @@ body span.gdc-node {
    @export @onready
    ===================================== */
 
-body span.gdc-ann {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-ann {
 
     color:
-        var(--gdc-annotation) !important;
+        var(--gdc-annotation);
 }
 
 
@@ -358,8 +358,8 @@ body span.gdc-ann {
    &"idle"
    ===================================== */
 
-body span.gdc-name {
+body :is(.cm-line.gdc-line, pre.gdc-block > code.gdc-code) span.gdc-name {
 
     color:
-        var(--gdc-string-name) !important;
+        var(--gdc-string-name);
 }
