@@ -1,0 +1,365 @@
+/*
+ * GDScript Colorizer
+ * Author: Biobo
+ * Godot 4.8 Default Theme
+ * Version: 1.1.0
+ */
+
+/* =====================================
+   Godot 4.8 深色主题
+   ===================================== */
+
+body.theme-dark {
+
+    --gdc-background: #1a1a1a;
+
+    --gdc-text: #ffffffbf;
+
+    --gdc-keyword: #ff7085;
+
+    --gdc-control-flow: #ff8ccc;
+
+    --gdc-base-type: #42ffc2;
+
+    --gdc-engine-type: #8fffdb;
+
+    --gdc-user-type: #c7ffed;
+
+    --gdc-comment: #ffffff80;
+
+    --gdc-doc-comment: #99b3cccc;
+
+    --gdc-string: #ffeda1;
+
+    --gdc-string-placeholder: #ffbf66;
+
+    --gdc-number: #a1ffe0;
+
+    --gdc-symbol: #abc9ff;
+
+    --gdc-function: #57b3ff;
+
+    --gdc-function-definition: #66e6ff;
+
+    --gdc-global-function: #a3a3f5;
+
+    --gdc-member: #bce0ff;
+
+    --gdc-node-path: #b8c47d;
+
+    --gdc-node-reference: #63c259;
+
+    --gdc-annotation: #ffb373;
+
+    --gdc-string-name: #ffc2a6;
+}
+
+
+/* =====================================
+   Godot 4.8 浅色主题
+   ===================================== */
+
+body.theme-light {
+
+    --gdc-background: #fefefe;
+
+    --gdc-text: #000000bf;
+
+    --gdc-keyword: #e62282;
+
+    --gdc-control-flow: #bd1fcc;
+
+    --gdc-base-type: #009933;
+
+    --gdc-engine-type: #1c8c66;
+
+    --gdc-user-type: #2e7366;
+
+    --gdc-comment: #14141480;
+
+    --gdc-doc-comment: #262666b3;
+
+    --gdc-string: #996b00;
+
+    --gdc-string-placeholder: #ed9954;
+
+    --gdc-number: #008c47;
+
+    --gdc-symbol: #00009c;
+
+    --gdc-function: #0039e6;
+
+    --gdc-function-definition: #009999;
+
+    --gdc-global-function: #5c2eb8;
+
+    --gdc-member: #0066ad;
+
+    --gdc-node-path: #2e8c00;
+
+    --gdc-node-reference: #008000;
+
+    --gdc-annotation: #cc5e00;
+
+    --gdc-string-name: #cc8f73;
+}
+
+
+/* =====================================
+   代码块背景
+   ===================================== */
+
+body .markdown-source-view.mod-cm6
+.cm-line.gdc-line {
+
+    background-color:
+        var(--gdc-background) !important;
+}
+
+body pre:has(> code.gdc-code) {
+
+    background-color:
+        var(--gdc-background) !important;
+}
+
+body pre > code.gdc-code {
+
+    background-color:
+        var(--gdc-background) !important;
+
+    color:
+        var(--gdc-text) !important;
+}
+
+
+/* =====================================
+   普通文本
+   ===================================== */
+
+body span.gdc-text {
+
+    color:
+        var(--gdc-text) !important;
+}
+
+
+/* =====================================
+   关键字
+   extends var func const
+   ===================================== */
+
+body span.gdc-kw {
+
+    color:
+        var(--gdc-keyword) !important;
+}
+
+
+/* =====================================
+   流程控制
+   if else return match
+   ===================================== */
+
+body span.gdc-flow {
+
+    color:
+        var(--gdc-control-flow) !important;
+}
+
+
+/* =====================================
+   内置数据类型
+   int float Vector2
+   ===================================== */
+
+body span.gdc-base {
+
+    color:
+        var(--gdc-base-type) !important;
+}
+
+
+/* =====================================
+   Godot 引擎类
+   Node2D CharacterBody2D
+   ===================================== */
+
+body span.gdc-engine {
+
+    color:
+        var(--gdc-engine-type) !important;
+}
+
+
+/* =====================================
+   用户自定义类型
+   ===================================== */
+
+body span.gdc-user {
+
+    color:
+        var(--gdc-user-type) !important;
+}
+
+
+/* =====================================
+   普通注释
+   ===================================== */
+
+body span.gdc-comment {
+
+    color:
+        var(--gdc-comment) !important;
+
+    font-style: normal;
+}
+
+
+/* =====================================
+   文档注释
+   ===================================== */
+
+body span.gdc-doc {
+
+    color:
+        var(--gdc-doc-comment) !important;
+
+    font-style: normal;
+}
+
+
+/* =====================================
+   字符串
+   ===================================== */
+
+body span.gdc-str {
+
+    color:
+        var(--gdc-string) !important;
+}
+
+
+/* =====================================
+   字符串占位符
+   %d %s {name}
+   ===================================== */
+
+body span.gdc-placeholder {
+
+    color:
+        var(--gdc-string-placeholder) !important;
+}
+
+
+/* =====================================
+   数字
+   ===================================== */
+
+body span.gdc-num {
+
+    color:
+        var(--gdc-number) !important;
+}
+
+
+/* =====================================
+   运算符
+   ===================================== */
+
+body span.gdc-op {
+
+    color:
+        var(--gdc-symbol) !important;
+}
+
+
+/* =====================================
+   函数调用
+   ===================================== */
+
+body span.gdc-fn {
+
+    color:
+        var(--gdc-function) !important;
+}
+
+
+/* =====================================
+   函数定义
+   ===================================== */
+
+body span.gdc-def {
+
+    color:
+        var(--gdc-function-definition) !important;
+}
+
+
+/* =====================================
+   全局函数
+   print() lerp()
+   ===================================== */
+
+body span.gdc-global {
+
+    color:
+        var(--gdc-global-function) !important;
+}
+
+
+/* =====================================
+   成员变量
+   ===================================== */
+
+body span.gdc-member {
+
+    color:
+        var(--gdc-member) !important;
+}
+
+
+/* =====================================
+   节点路径
+   ===================================== */
+
+body span.gdc-path {
+
+    color:
+        var(--gdc-node-path) !important;
+}
+
+
+/* =====================================
+   节点引用
+   $Sprite2D %Player
+   ===================================== */
+
+body span.gdc-node {
+
+    color:
+        var(--gdc-node-reference) !important;
+}
+
+
+/* =====================================
+   注解
+   @export @onready
+   ===================================== */
+
+body span.gdc-ann {
+
+    color:
+        var(--gdc-annotation) !important;
+}
+
+
+/* =====================================
+   StringName
+   &"idle"
+   ===================================== */
+
+body span.gdc-name {
+
+    color:
+        var(--gdc-string-name) !important;
+}

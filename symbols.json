@@ -1,0 +1,79 @@
+{
+  "classes": [
+    "Node",
+    "Node2D",
+    "Node3D",
+    "CharacterBody2D",
+    "CharacterBody3D",
+    "Sprite2D",
+    "AnimatedSprite2D",
+    "AnimationPlayer",
+    "Camera2D",
+    "Control",
+    "Input"
+  ],
+  "builtin_classes": [
+    "Vector2",
+    "Vector3",
+    "Color",
+    "String",
+    "Array",
+    "Dictionary",
+    "int",
+    "float",
+    "bool"
+  ],
+  "functions": [
+    "print",
+    "lerp",
+    "clamp",
+    "move_toward",
+    "randf",
+    "randi"
+  ],
+  "members": {
+    "Node": [
+      "Object",
+      "name",
+      "owner",
+      "process_mode"
+    ],
+    "Node2D": [
+      "CanvasItem",
+      "position",
+      "rotation",
+      "scale",
+      "global_position",
+      "global_rotation"
+    ],
+    "CanvasItem": [
+      "Node",
+      "visible",
+      "modulate",
+      "self_modulate",
+      "z_index"
+    ],
+    "CharacterBody2D": [
+      "PhysicsBody2D",
+      "velocity",
+      "motion_mode",
+      "up_direction",
+      "floor_max_angle"
+    ],
+    "PhysicsBody2D": [
+      "CollisionObject2D"
+    ],
+    "CollisionObject2D": [
+      "Node2D",
+      "collision_layer",
+      "collision_mask"
+    ],
+    "Sprite2D": [
+      "Node2D",
+      "texture",
+      "flip_h",
+      "flip_v",
+      "frame"
+    ]
+  }
+}
