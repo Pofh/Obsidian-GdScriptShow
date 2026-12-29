@@ -23,6 +23,7 @@ const {
     Plugin,
     PluginSettingTab,
     Setting,
+    MarkdownRenderChild,
     MarkdownView
 } = require("obsidian");
 
@@ -430,7 +431,7 @@ function tokenize(source, emit) {
 }
 
 // 阅读模式高亮
-function highlightReadingView(element, autoDetect) {
+function highlightReadingView(element, autoDetect, context) {
 
     const codeBlocks =
         element.querySelectorAll("pre > code");
@@ -491,6 +492,25 @@ function highlightReadingView(element, autoDetect) {
 
         code.classList.add("gdc-code");
         code.parentElement.classList.add("gdc-block");
+
+        // Prism may replace these spans after the Markdown processor finishes.
+        // Only watch this block until Obsidian completes its first highlight.
+        if (context && language && !code.classList.contains("is-loaded")) {
+            const child = new MarkdownRenderChild(code);
+            const observer = new doc.defaultView.MutationObserver(() => {
+                if (!code.classList.contains("is-loaded")) return;
+                observer.disconnect();
+                if (code.parentElement && code.textContent === source &&
+                    !code.querySelector('span[class^="gdc-"]')) {
+                    highlightReadingView(code.parentElement, false);
+                }
+            });
+            observer.observe(code, {
+                attributes: true, attributeFilter: ["class"], childList: true
+            });
+            child.register(() => observer.disconnect());
+            context.addChild(child);
+        }
     }
 }
 
@@ -742,13 +762,7 @@ module.exports = class GDScriptColorizer extends Plugin {
         );
 
         this.registerMarkdownPostProcessor(
-            element => {
-
-                highlightReadingView(
-                    element,
-                    this.settings.autoDetect
-                );
-            },
+            (element, context) => highlightReadingView(element, this.settings.autoDetect, context),
             1000
         );
 
