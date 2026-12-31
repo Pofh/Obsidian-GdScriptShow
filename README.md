@@ -43,6 +43,9 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
 ```
 
+预览对比
+<img width="2108" height="714" alt="image" src="https://github.com/user-attachments/assets/f60d5d59-cbd8-4042-a13c-88a303e28798" />
+
 ## Installation
 
 1. Open your Obsidian vault.
